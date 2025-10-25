@@ -1,254 +1,255 @@
-2025-10-07T01:34:50.678-03:00  INFO 16080 --- [main] c.company.UserManagementApiApplication   : Starting UserManagementApiApplication using Java 17.0.15 with PID 16080 (D:\mycodes\user-management-api\target\classes started by juant in D:\mycodes\user-management-api)
-2025-10-07T01:34:50.679-03:00 DEBUG 16080 --- [main] c.company.UserManagementApiApplication   : Running with Spring Boot v3.1.5, Spring v6.0.13
-2025-10-07T01:34:50.680-03:00  INFO 16080 --- [main] c.company.UserManagementApiApplication   : The following 1 profile is active: "dev"
-2025-10-07T01:34:51.570-03:00  INFO 16080 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-10-07T01:34:51.626-03:00  INFO 16080 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 48 ms. Found 1 JPA repository interfaces.
-2025-10-07T01:34:52.420-03:00  INFO 16080 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
-2025-10-07T01:34:52.436-03:00  INFO 16080 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-10-07T01:34:52.437-03:00  INFO 16080 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.15]
-2025-10-07T01:34:52.606-03:00  INFO 16080 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
-2025-10-07T01:34:52.607-03:00  INFO 16080 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1877 ms
-2025-10-07T01:34:52.811-03:00  INFO 16080 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-10-07T01:34:52.901-03:00  INFO 16080 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.13.Final
-2025-10-07T01:34:52.905-03:00  INFO 16080 --- [main] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
-2025-10-07T01:34:52.916-03:00  WARN 16080 --- [main] org.hibernate.orm.deprecation            : HHH90000021: Encountered deprecated setting [javax.persistence.validation.mode], use [jakarta.persistence.validation.mode] instead
-2025-10-07T01:34:53.278-03:00  INFO 16080 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-10-07T01:34:53.319-03:00  INFO 16080 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Starting...
-2025-10-07T01:34:53.566-03:00  INFO 16080 --- [main] com.zaxxer.hikari.pool.HikariPool        : UserManagementHikariCP - Added connection org.postgresql.jdbc.PgConnection@464ede1f
-2025-10-07T01:34:53.569-03:00  INFO 16080 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Start completed.
-2025-10-07T01:34:53.591-03:00  WARN 16080 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-10-07T01:34:54.235-03:00  INFO 16080 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-10-07T01:34:54.279-03:00 DEBUG 16080 --- [main] org.hibernate.SQL                        : 
-    create table users (
-        id bigserial not null,
-        account_locked_until timestamp(6),
-        created_at timestamp(6) not null,
-        created_by bigint,
-        deleted_at timestamp(6),
-        deleted_by bigint,
-        department varchar(100),
-        email varchar(100) not null,
-        email_verification_token varchar(255),
-        email_verified boolean,
-        employee_id varchar(50),
-        failed_login_attempts integer,
-        first_name varchar(50),
-        job_title varchar(100),
-        language varchar(10),
-        last_login timestamp(6),
-        last_name varchar(50),
-        last_password_change timestamp(6),
-        manager_id bigint,
-        marketing_emails_enabled boolean,
-        notes TEXT,
-        password varchar(255) not null,
-        password_reset_token varchar(255),
-        password_reset_token_expiry timestamp(6),
-        phone_number varchar(20),
-        privacy_policy_accepted boolean,
-        profile_picture_url varchar(500),
-        role varchar(20) not null check (role in ('USER','ADMIN','MANAGER','SUPPORT','DEVELOPER')),
-        status varchar(20) not null check (status in ('ACTIVE','INACTIVE','SUSPENDED','PENDING_VERIFICATION','LOCKED')),
-        terms_accepted boolean,
-        terms_accepted_date timestamp(6),
-        timezone varchar(50),
-        two_factor_enabled boolean,
-        two_factor_secret varchar(32),
-        updated_at timestamp(6),
-        updated_by bigint,
-        username varchar(50) not null,
-        version bigint,
-        primary key (id)
-    )
-2025-10-07T01:34:54.287-03:00 DEBUG 16080 --- [main] org.hibernate.SQL                        : 
-    create index idx_status 
-       on users (status)
-2025-10-07T01:34:54.289-03:00 DEBUG 16080 --- [main] org.hibernate.SQL                        : 
-    create index idx_created_at 
-       on users (created_at)
-2025-10-07T01:34:54.290-03:00 DEBUG 16080 --- [main] org.hibernate.SQL                        : 
-    alter table if exists users 
-       drop constraint if exists UK_6dotkott2kjsp8vw4d0m25fb7
-2025-10-07T01:34:54.293-03:00  WARN 16080 --- [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2025-10-07T01:34:54.293-03:00  WARN 16080 --- [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : constraint "uk_6dotkott2kjsp8vw4d0m25fb7" of relation "users" does not exist, skipping
-2025-10-07T01:34:54.293-03:00 DEBUG 16080 --- [main] org.hibernate.SQL                        : 
-    alter table if exists users 
-       add constraint UK_6dotkott2kjsp8vw4d0m25fb7 unique (email)
-2025-10-07T01:34:54.295-03:00 DEBUG 16080 --- [main] org.hibernate.SQL                        : 
-    alter table if exists users 
-       drop constraint if exists UK_r43af9ap4edm43mmtq01oddj6
-2025-10-07T01:34:54.296-03:00  WARN 16080 --- [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2025-10-07T01:34:54.297-03:00  WARN 16080 --- [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : constraint "uk_r43af9ap4edm43mmtq01oddj6" of relation "users" does not exist, skipping
-2025-10-07T01:34:54.297-03:00 DEBUG 16080 --- [main] org.hibernate.SQL                        : 
-    alter table if exists users 
-       add constraint UK_r43af9ap4edm43mmtq01oddj6 unique (username)
-2025-10-07T01:34:54.300-03:00  INFO 16080 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-10-07T01:34:54.759-03:00 DEBUG 16080 --- [main] c.c.i.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
-2025-10-07T01:34:55.051-03:00  WARN 16080 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-10-07T01:34:55.091-03:00 DEBUG 16080 --- [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
-2025-10-07T01:34:55.596-03:00  INFO 16080 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7fa86ddd, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1e9f6095, org.springframework.security.web.context.SecurityContextHolderFilter@66cb9a63, org.springframework.security.web.header.HeaderWriterFilter@18ab513d, org.springframework.web.filter.CorsFilter@3f465ae, org.springframework.security.web.authentication.logout.LogoutFilter@2daa5092, com.company.infrastructure.security.JwtAuthenticationFilter@9fd3b61, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2319c1e0, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@5f3c866c, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@c770b57, org.springframework.security.web.session.SessionManagementFilter@7cc7e441, org.springframework.security.web.access.ExceptionTranslationFilter@596d17f4, org.springframework.security.web.access.intercept.AuthorizationFilter@4d359c69]
-2025-10-07T01:34:55.992-03:00  INFO 16080 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path '/api'
-2025-10-07T01:34:56.003-03:00  INFO 16080 --- [main] c.company.UserManagementApiApplication   : Started UserManagementApiApplication in 5.704 seconds (process running for 6.032)
-2025-10-07T01:38:29.125-03:00  INFO 16080 --- [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-10-07T01:38:29.125-03:00  INFO 16080 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-10-07T01:38:29.127-03:00  INFO 16080 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
-2025-10-07T01:38:29.134-03:00 DEBUG 16080 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /v1/auth/register
-2025-10-07T01:38:29.144-03:00 DEBUG 16080 --- [http-nio-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:38:29.160-03:00 DEBUG 16080 --- [http-nio-8080-exec-2] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
-2025-10-07T01:38:29.164-03:00 DEBUG 16080 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /error
-2025-10-07T01:38:29.170-03:00 DEBUG 16080 --- [http-nio-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:38:29.170-03:00 DEBUG 16080 --- [http-nio-8080-exec-2] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
-2025-10-07T01:38:55.028-03:00 DEBUG 16080 --- [http-nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /actuator/health
-2025-10-07T01:38:55.029-03:00 DEBUG 16080 --- [http-nio-8080-exec-3] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:38:55.035-03:00 DEBUG 16080 --- [http-nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /actuator/health
-2025-10-07T01:38:55.044-03:00 DEBUG 16080 --- [http-nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /error
-2025-10-07T01:38:55.047-03:00 DEBUG 16080 --- [http-nio-8080-exec-3] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:38:55.048-03:00 DEBUG 16080 --- [http-nio-8080-exec-3] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
-2025-10-07T01:40:57.616-03:00  INFO 16080 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-10-07T01:40:57.619-03:00  INFO 16080 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown initiated...
-2025-10-07T01:40:57.621-03:00  INFO 16080 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown completed.
-2025-10-07T01:41:01.577-03:00  INFO 12968 --- [main] c.company.UserManagementApiApplication   : Starting UserManagementApiApplication using Java 17.0.15 with PID 12968 (D:\mycodes\user-management-api\target\classes started by juant in D:\mycodes\user-management-api)
-2025-10-07T01:41:01.579-03:00 DEBUG 12968 --- [main] c.company.UserManagementApiApplication   : Running with Spring Boot v3.1.5, Spring v6.0.13
-2025-10-07T01:41:01.580-03:00  INFO 12968 --- [main] c.company.UserManagementApiApplication   : The following 1 profile is active: "dev"
-2025-10-07T01:41:02.480-03:00  INFO 12968 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-10-07T01:41:02.540-03:00  INFO 12968 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 52 ms. Found 1 JPA repository interfaces.
-2025-10-07T01:41:03.329-03:00  INFO 12968 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
-2025-10-07T01:41:03.351-03:00  INFO 12968 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-10-07T01:41:03.351-03:00  INFO 12968 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.15]
-2025-10-07T01:41:03.516-03:00  INFO 12968 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
-2025-10-07T01:41:03.517-03:00  INFO 12968 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1889 ms
-2025-10-07T01:41:03.733-03:00  INFO 12968 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-10-07T01:41:03.795-03:00  INFO 12968 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.13.Final
-2025-10-07T01:41:03.799-03:00  INFO 12968 --- [main] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
-2025-10-07T01:41:03.815-03:00  WARN 12968 --- [main] org.hibernate.orm.deprecation            : HHH90000021: Encountered deprecated setting [javax.persistence.validation.mode], use [jakarta.persistence.validation.mode] instead
-2025-10-07T01:41:04.146-03:00  INFO 12968 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-10-07T01:41:04.192-03:00  INFO 12968 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Starting...
-2025-10-07T01:41:04.432-03:00  INFO 12968 --- [main] com.zaxxer.hikari.pool.HikariPool        : UserManagementHikariCP - Added connection org.postgresql.jdbc.PgConnection@6987a133
-2025-10-07T01:41:04.433-03:00  INFO 12968 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Start completed.
-2025-10-07T01:41:04.455-03:00  WARN 12968 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-10-07T01:41:05.087-03:00  INFO 12968 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-10-07T01:41:05.135-03:00 DEBUG 12968 --- [main] org.hibernate.SQL                        : 
-    alter table if exists users 
-       drop constraint if exists idx_email
-2025-10-07T01:41:05.137-03:00  WARN 12968 --- [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2025-10-07T01:41:05.137-03:00  WARN 12968 --- [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : constraint "idx_email" of relation "users" does not exist, skipping
-2025-10-07T01:41:05.138-03:00 DEBUG 12968 --- [main] org.hibernate.SQL                        : 
-    alter table if exists users 
-       add constraint idx_email unique (email)
-2025-10-07T01:41:05.140-03:00 DEBUG 12968 --- [main] org.hibernate.SQL                        : 
-    alter table if exists users 
-       drop constraint if exists idx_username
-2025-10-07T01:41:05.141-03:00  WARN 12968 --- [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Warning Code: 0, SQLState: 00000
-2025-10-07T01:41:05.141-03:00  WARN 12968 --- [main] o.h.engine.jdbc.spi.SqlExceptionHelper   : constraint "idx_username" of relation "users" does not exist, skipping
-2025-10-07T01:41:05.141-03:00 DEBUG 12968 --- [main] org.hibernate.SQL                        : 
-    alter table if exists users 
-       add constraint idx_username unique (username)
-2025-10-07T01:41:05.144-03:00  INFO 12968 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-10-07T01:41:05.569-03:00 DEBUG 12968 --- [main] c.c.i.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
-2025-10-07T01:41:05.853-03:00  WARN 12968 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-10-07T01:41:05.882-03:00 DEBUG 12968 --- [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
-2025-10-07T01:41:06.454-03:00  INFO 12968 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3dd27116, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@63218586, org.springframework.security.web.context.SecurityContextHolderFilter@66e62e19, org.springframework.security.web.header.HeaderWriterFilter@64836643, org.springframework.web.filter.CorsFilter@341c0dfc, org.springframework.security.web.authentication.logout.LogoutFilter@7156f8cf, com.company.infrastructure.security.JwtAuthenticationFilter@4c6eaa65, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2fafa9bf, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@43c3354, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7e0b68e5, org.springframework.security.web.session.SessionManagementFilter@39a1e1e6, org.springframework.security.web.access.ExceptionTranslationFilter@89178b4, org.springframework.security.web.access.intercept.AuthorizationFilter@95aeee4]
-2025-10-07T01:41:06.802-03:00  INFO 12968 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path '/api'
-2025-10-07T01:41:06.814-03:00  INFO 12968 --- [main] c.company.UserManagementApiApplication   : Started UserManagementApiApplication in 5.629 seconds (process running for 6.014)
-2025-10-07T01:41:19.922-03:00  INFO 12968 --- [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-10-07T01:41:19.923-03:00  INFO 12968 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-10-07T01:41:19.923-03:00  INFO 12968 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
-2025-10-07T01:41:19.929-03:00 DEBUG 12968 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /actuator/health
-2025-10-07T01:41:19.936-03:00 DEBUG 12968 --- [http-nio-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:41:19.946-03:00 DEBUG 12968 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /actuator/health
-2025-10-07T01:41:19.962-03:00 DEBUG 12968 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /error
-2025-10-07T01:41:19.967-03:00 DEBUG 12968 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /error
-2025-10-07T01:41:20.023-03:00 DEBUG 12968 --- [http-nio-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:41:27.487-03:00 DEBUG 12968 --- [http-nio-8080-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /swagger-ui.html
-2025-10-07T01:41:27.488-03:00 DEBUG 12968 --- [http-nio-8080-exec-4] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:41:27.489-03:00 DEBUG 12968 --- [http-nio-8080-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /swagger-ui.html
-2025-10-07T01:41:27.510-03:00 DEBUG 12968 --- [http-nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /swagger-ui/index.html
-2025-10-07T01:41:27.510-03:00 DEBUG 12968 --- [http-nio-8080-exec-3] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:41:27.512-03:00 DEBUG 12968 --- [http-nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /swagger-ui/index.html
-2025-10-07T01:41:32.894-03:00 DEBUG 12968 --- [http-nio-8080-exec-7] o.s.security.web.FilterChainProxy        : Securing POST /v1/auth/register
-2025-10-07T01:41:32.895-03:00 DEBUG 12968 --- [http-nio-8080-exec-7] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:41:32.895-03:00 DEBUG 12968 --- [http-nio-8080-exec-7] o.s.security.web.FilterChainProxy        : Secured POST /v1/auth/register
-2025-10-07T01:42:09.889-03:00 DEBUG 12968 --- [http-nio-8080-exec-5] o.s.security.web.FilterChainProxy        : Securing POST /v1/auth/register
-2025-10-07T01:42:09.889-03:00 DEBUG 12968 --- [http-nio-8080-exec-5] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:42:09.890-03:00 DEBUG 12968 --- [http-nio-8080-exec-5] o.s.security.web.FilterChainProxy        : Secured POST /v1/auth/register
-2025-10-07T01:42:22.770-03:00 DEBUG 12968 --- [http-nio-8080-exec-9] o.s.security.web.FilterChainProxy        : Securing POST /v1/auth/register
-2025-10-07T01:42:22.771-03:00 DEBUG 12968 --- [http-nio-8080-exec-9] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:42:22.771-03:00 DEBUG 12968 --- [http-nio-8080-exec-9] o.s.security.web.FilterChainProxy        : Secured POST /v1/auth/register
-2025-10-07T01:42:40.876-03:00  INFO 12968 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-10-07T01:42:40.878-03:00  INFO 12968 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown initiated...
-2025-10-07T01:42:40.879-03:00  INFO 12968 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown completed.
-2025-10-07T01:42:58.967-03:00  INFO 1836 --- [main] c.company.UserManagementApiApplication   : Starting UserManagementApiApplication using Java 17.0.15 with PID 1836 (D:\mycodes\user-management-api\target\classes started by juant in D:\mycodes\user-management-api)
-2025-10-07T01:42:58.969-03:00 DEBUG 1836 --- [main] c.company.UserManagementApiApplication   : Running with Spring Boot v3.1.5, Spring v6.0.13
-2025-10-07T01:42:58.969-03:00  INFO 1836 --- [main] c.company.UserManagementApiApplication   : The following 1 profile is active: "dev"
-2025-10-07T01:42:59.825-03:00  INFO 1836 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-10-07T01:42:59.892-03:00  INFO 1836 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 58 ms. Found 1 JPA repository interfaces.
-2025-10-07T01:43:00.694-03:00  INFO 1836 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
-2025-10-07T01:43:00.718-03:00  INFO 1836 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-10-07T01:43:00.718-03:00  INFO 1836 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.15]
-2025-10-07T01:43:00.905-03:00  INFO 1836 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
-2025-10-07T01:43:00.905-03:00  INFO 1836 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1889 ms
-2025-10-07T01:43:01.189-03:00  INFO 1836 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-10-07T01:43:01.236-03:00  INFO 1836 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.13.Final
-2025-10-07T01:43:01.239-03:00  INFO 1836 --- [main] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
-2025-10-07T01:43:01.246-03:00  WARN 1836 --- [main] org.hibernate.orm.deprecation            : HHH90000021: Encountered deprecated setting [javax.persistence.validation.mode], use [jakarta.persistence.validation.mode] instead
-2025-10-07T01:43:01.508-03:00  INFO 1836 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-10-07T01:43:01.531-03:00  INFO 1836 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Starting...
-2025-10-07T01:43:01.728-03:00  INFO 1836 --- [main] com.zaxxer.hikari.pool.HikariPool        : UserManagementHikariCP - Added connection org.postgresql.jdbc.PgConnection@27bb4dc5
-2025-10-07T01:43:01.729-03:00  INFO 1836 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Start completed.
-2025-10-07T01:43:01.751-03:00  WARN 1836 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-10-07T01:43:02.381-03:00  INFO 1836 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-10-07T01:43:02.426-03:00  INFO 1836 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-10-07T01:43:02.752-03:00 DEBUG 1836 --- [main] c.c.i.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
-2025-10-07T01:43:03.004-03:00  WARN 1836 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-10-07T01:43:03.024-03:00 DEBUG 1836 --- [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
-2025-10-07T01:43:03.395-03:00  INFO 1836 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@1b08d26f, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@565030b7, org.springframework.security.web.context.SecurityContextHolderFilter@55a5eea3, org.springframework.security.web.header.HeaderWriterFilter@63d14dbf, org.springframework.web.filter.CorsFilter@752fecbf, org.springframework.security.web.authentication.logout.LogoutFilter@743f58c3, com.company.infrastructure.security.JwtAuthenticationFilter@9fd3b61, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@66428512, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7a482b3a, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2eb31735, org.springframework.security.web.session.SessionManagementFilter@16e0afab, org.springframework.security.web.access.ExceptionTranslationFilter@2566247d, org.springframework.security.web.access.intercept.AuthorizationFilter@55731ccd]
-2025-10-07T01:43:03.733-03:00  INFO 1836 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path '/api'
-2025-10-07T01:43:03.742-03:00  INFO 1836 --- [main] c.company.UserManagementApiApplication   : Started UserManagementApiApplication in 5.165 seconds (process running for 5.498)
-2025-10-07T01:43:08.220-03:00  INFO 1836 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-10-07T01:43:08.221-03:00  INFO 1836 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-10-07T01:43:08.222-03:00  INFO 1836 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2025-10-07T01:43:08.233-03:00 DEBUG 1836 --- [http-nio-8080-exec-1] o.s.security.web.FilterChainProxy        : Securing POST /v1/auth/register
-2025-10-07T01:43:08.245-03:00 DEBUG 1836 --- [http-nio-8080-exec-1] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:43:08.264-03:00 DEBUG 1836 --- [http-nio-8080-exec-1] o.s.security.web.FilterChainProxy        : Secured POST /v1/auth/register
-2025-10-07T01:46:30.175-03:00  INFO 1836 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-10-07T01:46:30.176-03:00  INFO 1836 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown initiated...
-2025-10-07T01:46:30.178-03:00  INFO 1836 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown completed.
-2025-10-07T01:46:33.518-03:00  INFO 20772 --- [main] c.company.UserManagementApiApplication   : Starting UserManagementApiApplication using Java 17.0.15 with PID 20772 (D:\mycodes\user-management-api\target\classes started by juant in D:\mycodes\user-management-api)
-2025-10-07T01:46:33.519-03:00 DEBUG 20772 --- [main] c.company.UserManagementApiApplication   : Running with Spring Boot v3.1.5, Spring v6.0.13
-2025-10-07T01:46:33.520-03:00  INFO 20772 --- [main] c.company.UserManagementApiApplication   : The following 1 profile is active: "dev"
-2025-10-07T01:46:34.421-03:00  INFO 20772 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-10-07T01:46:34.475-03:00  INFO 20772 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46 ms. Found 1 JPA repository interfaces.
-2025-10-07T01:46:35.332-03:00  INFO 20772 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
-2025-10-07T01:46:35.356-03:00  INFO 20772 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-10-07T01:46:35.356-03:00  INFO 20772 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.15]
-2025-10-07T01:46:35.500-03:00  INFO 20772 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
-2025-10-07T01:46:35.500-03:00  INFO 20772 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1936 ms
-2025-10-07T01:46:35.732-03:00  INFO 20772 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-10-07T01:46:35.926-03:00  INFO 20772 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.13.Final
-2025-10-07T01:46:35.933-03:00  INFO 20772 --- [main] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
-2025-10-07T01:46:35.962-03:00  WARN 20772 --- [main] org.hibernate.orm.deprecation            : HHH90000021: Encountered deprecated setting [javax.persistence.validation.mode], use [jakarta.persistence.validation.mode] instead
-2025-10-07T01:46:36.252-03:00  INFO 20772 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-10-07T01:46:36.277-03:00  INFO 20772 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Starting...
-2025-10-07T01:46:36.479-03:00  INFO 20772 --- [main] com.zaxxer.hikari.pool.HikariPool        : UserManagementHikariCP - Added connection org.postgresql.jdbc.PgConnection@6987a133
-2025-10-07T01:46:36.480-03:00  INFO 20772 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Start completed.
-2025-10-07T01:46:36.502-03:00  WARN 20772 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-10-07T01:46:37.143-03:00  INFO 20772 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-10-07T01:46:37.192-03:00  INFO 20772 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-10-07T01:46:37.530-03:00 DEBUG 20772 --- [main] c.c.i.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
-2025-10-07T01:46:37.785-03:00  WARN 20772 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-10-07T01:46:37.807-03:00 DEBUG 20772 --- [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
-2025-10-07T01:46:38.294-03:00  INFO 20772 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7156f8cf, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@22349ad3, org.springframework.security.web.context.SecurityContextHolderFilter@3da6950f, org.springframework.security.web.header.HeaderWriterFilter@55a5eea3, org.springframework.web.filter.CorsFilter@42fdf45e, org.springframework.security.web.authentication.logout.LogoutFilter@2eb31735, com.company.infrastructure.security.JwtAuthenticationFilter@219a2203, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@45a05350, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@74ed7111, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1828ab51, org.springframework.security.web.session.SessionManagementFilter@64836643, org.springframework.security.web.access.ExceptionTranslationFilter@7b9b6a56, org.springframework.security.web.access.intercept.AuthorizationFilter@279e85eb]
-2025-10-07T01:46:38.653-03:00  INFO 20772 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path '/api'
-2025-10-07T01:46:38.661-03:00  INFO 20772 --- [main] c.company.UserManagementApiApplication   : Started UserManagementApiApplication in 5.505 seconds (process running for 5.839)
-2025-10-07T01:46:43.925-03:00  INFO 20772 --- [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-10-07T01:46:43.925-03:00  INFO 20772 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-10-07T01:46:43.927-03:00  INFO 20772 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2025-10-07T01:46:43.934-03:00 DEBUG 20772 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /v1/auth/register
-2025-10-07T01:46:43.945-03:00 DEBUG 20772 --- [http-nio-8080-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-10-07T01:46:43.958-03:00 DEBUG 20772 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /v1/auth/register
-2025-10-07T01:46:44.141-03:00  INFO 20772 --- [http-nio-8080-exec-2] c.c.i.adapter.in.rest.AuthController     : Register request received for username: juan_perez
-2025-10-07T01:46:44.155-03:00  INFO 20772 --- [http-nio-8080-exec-2] c.c.application.service.AuthServiceImpl  : Registering new user: juan_perez
-2025-10-07T01:46:44.268-03:00 DEBUG 20772 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+2025-10-24T01:21:00.238-03:00 DEBUG 14276 --- [http-nio-8080-exec-7] o.s.security.web.FilterChainProxy        : Securing OPTIONS /v1/auth/login
+2025-10-24T01:22:11.988-03:00  INFO 14276 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-24T01:22:11.999-03:00  INFO 14276 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown initiated...
+2025-10-24T01:22:12.003-03:00  INFO 14276 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown completed.
+2025-10-24T01:22:15.215-03:00  INFO 35080 --- [main] c.company.UserManagementApiApplication   : Starting UserManagementApiApplication using Java 17.0.15 with PID 35080 (D:\mycodes\user-management-api\target\classes started by juant in D:\mycodes\user-management-api)
+2025-10-24T01:22:15.217-03:00 DEBUG 35080 --- [main] c.company.UserManagementApiApplication   : Running with Spring Boot v3.1.5, Spring v6.0.13
+2025-10-24T01:22:15.218-03:00  INFO 35080 --- [main] c.company.UserManagementApiApplication   : The following 1 profile is active: "dev"
+2025-10-24T01:22:16.090-03:00  INFO 35080 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-24T01:22:16.150-03:00  INFO 35080 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 51 ms. Found 1 JPA repository interfaces.
+2025-10-24T01:22:17.031-03:00  INFO 35080 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2025-10-24T01:22:17.056-03:00  INFO 35080 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-24T01:22:17.056-03:00  INFO 35080 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.15]
+2025-10-24T01:22:17.238-03:00  INFO 35080 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
+2025-10-24T01:22:17.239-03:00  INFO 35080 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1965 ms
+2025-10-24T01:22:17.474-03:00  INFO 35080 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-24T01:22:17.596-03:00  INFO 35080 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.13.Final
+2025-10-24T01:22:17.604-03:00  INFO 35080 --- [main] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
+2025-10-24T01:22:17.620-03:00  WARN 35080 --- [main] org.hibernate.orm.deprecation            : HHH90000021: Encountered deprecated setting [javax.persistence.validation.mode], use [jakarta.persistence.validation.mode] instead
+2025-10-24T01:22:17.908-03:00  INFO 35080 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-24T01:22:17.973-03:00  INFO 35080 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Starting...
+2025-10-24T01:22:18.192-03:00  INFO 35080 --- [main] com.zaxxer.hikari.pool.HikariPool        : UserManagementHikariCP - Added connection org.postgresql.jdbc.PgConnection@334540a0
+2025-10-24T01:22:18.194-03:00  INFO 35080 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Start completed.
+2025-10-24T01:22:18.216-03:00  WARN 35080 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-24T01:22:18.900-03:00  INFO 35080 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-24T01:22:18.950-03:00  INFO 35080 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-24T01:22:19.290-03:00 DEBUG 35080 --- [main] c.c.l.i.s.JwtAuthenticationFilter        : Filter 'jwtAuthenticationFilter' configured for use
+2025-10-24T01:22:19.488-03:00  WARN 35080 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-24T01:22:19.512-03:00 DEBUG 35080 --- [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
+2025-10-24T01:22:19.967-03:00  INFO 35080 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@28200d43, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7e24a2e2, org.springframework.security.web.context.SecurityContextHolderFilter@751b901a, org.springframework.security.web.header.HeaderWriterFilter@5b4880b3, org.springframework.web.filter.CorsFilter@38318d67, org.springframework.security.web.authentication.logout.LogoutFilter@390978, com.company.login.infrastructure.security.JwtAuthenticationFilter@6b03c35c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1ccce165, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2926f7bd, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@3af6c672, org.springframework.security.web.session.SessionManagementFilter@601e7c97, org.springframework.security.web.access.ExceptionTranslationFilter@2446be5f, org.springframework.security.web.access.intercept.AuthorizationFilter@725490dd]
+2025-10-24T01:22:20.352-03:00  INFO 35080 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path '/api'
+2025-10-24T01:22:20.363-03:00  INFO 35080 --- [main] c.company.UserManagementApiApplication   : Started UserManagementApiApplication in 5.554 seconds (process running for 5.909)
+2025-10-24T01:22:48.371-03:00  INFO 35080 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-24T01:22:48.371-03:00  INFO 35080 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-24T01:22:48.372-03:00  INFO 35080 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-10-24T01:22:48.379-03:00 DEBUG 35080 --- [http-nio-8080-exec-1] o.s.security.web.FilterChainProxy        : Securing OPTIONS /v1/auth/login
+2025-10-24T01:26:12.986-03:00 DEBUG 35080 --- [http-nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Securing OPTIONS /v1/auth/login
+2025-10-24T01:27:03.198-03:00 DEBUG 35080 --- [http-nio-8080-exec-5] o.s.security.web.FilterChainProxy        : Securing OPTIONS /v1/auth/login
+2025-10-24T01:28:08.233-03:00  INFO 35080 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-24T01:28:08.235-03:00  INFO 35080 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown initiated...
+2025-10-24T01:28:08.237-03:00  INFO 35080 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown completed.
+2025-10-24T01:28:11.449-03:00  INFO 22580 --- [main] c.company.UserManagementApiApplication   : Starting UserManagementApiApplication using Java 17.0.15 with PID 22580 (D:\mycodes\user-management-api\target\classes started by juant in D:\mycodes\user-management-api)
+2025-10-24T01:28:11.451-03:00 DEBUG 22580 --- [main] c.company.UserManagementApiApplication   : Running with Spring Boot v3.1.5, Spring v6.0.13
+2025-10-24T01:28:11.452-03:00  INFO 22580 --- [main] c.company.UserManagementApiApplication   : The following 1 profile is active: "dev"
+2025-10-24T01:28:12.435-03:00  INFO 22580 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-24T01:28:12.491-03:00  INFO 22580 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46 ms. Found 1 JPA repository interfaces.
+2025-10-24T01:28:13.332-03:00  INFO 22580 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2025-10-24T01:28:13.356-03:00  INFO 22580 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-24T01:28:13.356-03:00  INFO 22580 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.15]
+2025-10-24T01:28:13.529-03:00  INFO 22580 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
+2025-10-24T01:28:13.530-03:00  INFO 22580 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2019 ms
+2025-10-24T01:28:13.738-03:00  INFO 22580 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-24T01:28:13.891-03:00  INFO 22580 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.13.Final
+2025-10-24T01:28:13.894-03:00  INFO 22580 --- [main] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
+2025-10-24T01:28:13.903-03:00  WARN 22580 --- [main] org.hibernate.orm.deprecation            : HHH90000021: Encountered deprecated setting [javax.persistence.validation.mode], use [jakarta.persistence.validation.mode] instead
+2025-10-24T01:28:14.170-03:00  INFO 22580 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-24T01:28:14.196-03:00  INFO 22580 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Starting...
+2025-10-24T01:28:14.403-03:00  INFO 22580 --- [main] com.zaxxer.hikari.pool.HikariPool        : UserManagementHikariCP - Added connection org.postgresql.jdbc.PgConnection@1247c72e
+2025-10-24T01:28:14.405-03:00  INFO 22580 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Start completed.
+2025-10-24T01:28:14.429-03:00  WARN 22580 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-24T01:28:15.093-03:00  INFO 22580 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-24T01:28:15.136-03:00  INFO 22580 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-24T01:28:15.500-03:00 DEBUG 22580 --- [main] c.c.l.i.s.JwtAuthenticationFilter        : Filter 'jwtAuthenticationFilter' configured for use
+2025-10-24T01:28:15.763-03:00  WARN 22580 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-24T01:28:15.791-03:00 DEBUG 22580 --- [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
+2025-10-24T01:28:16.352-03:00  INFO 22580 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@725490dd, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@15ca7322, org.springframework.security.web.context.SecurityContextHolderFilter@601e7c97, org.springframework.security.web.header.HeaderWriterFilter@3ef7fb04, org.springframework.web.filter.CorsFilter@4c89c98a, org.springframework.security.web.authentication.logout.LogoutFilter@7f7f544a, com.company.login.infrastructure.security.JwtAuthenticationFilter@5644f664, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@18d09283, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6672b0ea, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@28200d43, org.springframework.security.web.session.SessionManagementFilter@4c941d19, org.springframework.security.web.access.ExceptionTranslationFilter@4779df3d, org.springframework.security.web.access.intercept.AuthorizationFilter@71c1ca1]
+2025-10-24T01:28:16.674-03:00  INFO 22580 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path '/api'
+2025-10-24T01:28:16.685-03:00  INFO 22580 --- [main] c.company.UserManagementApiApplication   : Started UserManagementApiApplication in 5.647 seconds (process running for 6.008)
+2025-10-24T01:28:41.245-03:00  INFO 22580 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-24T01:28:41.245-03:00  INFO 22580 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-24T01:28:41.246-03:00  INFO 22580 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2025-10-24T01:28:41.253-03:00 DEBUG 22580 --- [http-nio-8080-exec-1] o.s.security.web.FilterChainProxy        : Securing OPTIONS /v1/auth/login
+2025-10-24T01:31:08.845-03:00 DEBUG 22580 --- [http-nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /v1/auth/login
+2025-10-24T01:31:08.848-03:00 DEBUG 22580 --- [http-nio-8080-exec-3] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2025-10-24T01:31:08.860-03:00 DEBUG 22580 --- [http-nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /v1/auth/login
+2025-10-24T01:31:08.869-03:00 ERROR 22580 --- [http-nio-8080-exec-3] c.c.l.i.a.i.r.e.GlobalExceptionHandler   : Unexpected exception: 
+
+org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.handleNoMatch(RequestMappingInfoHandlerMapping.java:265) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.lookupHandlerMethod(AbstractHandlerMethodMapping.java:441) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.getHandlerInternal(AbstractHandlerMethodMapping.java:382) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:126) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:68) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.handler.AbstractHandlerMapping.getHandler(AbstractHandlerMapping.java:505) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.DispatcherServlet.getHandler(DispatcherServlet.java:1275) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1057) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:974) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1011) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.15.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.0.13.jar:6.0.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.15.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at com.company.login.infrastructure.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:45) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.1.5.jar:6.1.5]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.13.jar:6.0.13]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61) ~[tomcat-embed-core-10.1.15.jar:10.1.15]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+
+2025-10-24T01:31:22.554-03:00 DEBUG 22580 --- [http-nio-8080-exec-5] o.s.security.web.FilterChainProxy        : Securing OPTIONS /v1/auth/login
+2025-10-24T01:31:55.077-03:00 DEBUG 22580 --- [http-nio-8080-exec-6] o.s.security.web.FilterChainProxy        : Securing OPTIONS /v1/auth/register
+2025-10-24T01:34:21.654-03:00 DEBUG 22580 --- [http-nio-8080-exec-9] o.s.security.web.FilterChainProxy        : Securing OPTIONS /v1/auth/login
+2025-10-24T01:50:52.084-03:00  INFO 22580 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-24T01:50:52.086-03:00  INFO 22580 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown initiated...
+2025-10-24T01:50:52.087-03:00  INFO 22580 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown completed.
+2025-10-24T22:11:16.844-03:00  INFO 3368 --- [main] c.company.UserManagementApiApplication   : Starting UserManagementApiApplication using Java 17.0.15 with PID 3368 (D:\mycodes\user-management-api\target\classes started by juant in D:\mycodes\user-management-api)
+2025-10-24T22:11:16.847-03:00 DEBUG 3368 --- [main] c.company.UserManagementApiApplication   : Running with Spring Boot v3.1.5, Spring v6.0.13
+2025-10-24T22:11:16.849-03:00  INFO 3368 --- [main] c.company.UserManagementApiApplication   : The following 1 profile is active: "dev"
+2025-10-24T22:11:18.043-03:00  INFO 3368 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-24T22:11:18.120-03:00  INFO 3368 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 62 ms. Found 1 JPA repository interfaces.
+2025-10-24T22:11:19.057-03:00  INFO 3368 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2025-10-24T22:11:19.084-03:00  INFO 3368 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-24T22:11:19.085-03:00  INFO 3368 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.15]
+2025-10-24T22:11:19.289-03:00  INFO 3368 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
+2025-10-24T22:11:19.290-03:00  INFO 3368 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2365 ms
+2025-10-24T22:11:19.548-03:00  INFO 3368 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-24T22:11:19.693-03:00  INFO 3368 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.13.Final
+2025-10-24T22:11:19.700-03:00  INFO 3368 --- [main] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
+2025-10-24T22:11:19.709-03:00  WARN 3368 --- [main] org.hibernate.orm.deprecation            : HHH90000021: Encountered deprecated setting [javax.persistence.validation.mode], use [jakarta.persistence.validation.mode] instead
+2025-10-24T22:11:20.087-03:00  INFO 3368 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-24T22:11:20.142-03:00  INFO 3368 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Starting...
+2025-10-24T22:11:20.402-03:00  INFO 3368 --- [main] com.zaxxer.hikari.pool.HikariPool        : UserManagementHikariCP - Added connection org.postgresql.jdbc.PgConnection@27bb4dc5
+2025-10-24T22:11:20.403-03:00  INFO 3368 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Start completed.
+2025-10-24T22:11:20.435-03:00  WARN 3368 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-24T22:11:21.179-03:00  INFO 3368 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-24T22:11:21.230-03:00  INFO 3368 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-24T22:11:21.777-03:00 DEBUG 3368 --- [main] c.c.l.i.s.JwtAuthenticationFilter        : Filter 'jwtAuthenticationFilter' configured for use
+2025-10-24T22:11:22.069-03:00  WARN 3368 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-24T22:11:22.097-03:00 DEBUG 3368 --- [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
+2025-10-24T22:11:22.515-03:00  INFO 3368 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@71c1ca1, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@20cf3ab3, org.springframework.security.web.context.SecurityContextHolderFilter@4c941d19, org.springframework.security.web.header.HeaderWriterFilter@3a6409ec, org.springframework.web.filter.CorsFilter@1acfc058, org.springframework.security.web.authentication.logout.LogoutFilter@757f47f0, com.company.login.infrastructure.security.JwtAuthenticationFilter@4b1b2255, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@151f1734, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@c8ed958, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@725490dd, org.springframework.security.web.session.SessionManagementFilter@3fb42ec7, org.springframework.security.web.access.ExceptionTranslationFilter@77604a86, org.springframework.security.web.access.intercept.AuthorizationFilter@29a1dab3]
+2025-10-24T22:11:22.892-03:00  INFO 3368 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path '/api'
+2025-10-24T22:11:22.902-03:00  INFO 3368 --- [main] c.company.UserManagementApiApplication   : Started UserManagementApiApplication in 6.75 seconds (process running for 7.37)
+2025-10-24T22:12:24.877-03:00  INFO 3368 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-24T22:12:24.878-03:00  INFO 3368 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-24T22:12:24.879-03:00  INFO 3368 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-10-24T22:12:24.887-03:00 DEBUG 3368 --- [http-nio-8080-exec-1] o.s.security.web.FilterChainProxy        : Securing POST /v1/auth/register
+2025-10-24T22:12:25.105-03:00 DEBUG 3368 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.account_locked_until,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.language,
+        u1_0.last_login,
+        u1_0.last_name,
+        u1_0.last_password_change,
+        u1_0.marketing_emails_enabled,
+        u1_0.notes,
+        u1_0.password,
+        u1_0.password_reset_token,
+        u1_0.password_reset_token_expiry,
+        u1_0.phone_number,
+        u1_0.privacy_policy_accepted,
+        u1_0.profile_picture_url,
+        u1_0.role,
+        u1_0.status,
+        u1_0.terms_accepted,
+        u1_0.terms_accepted_date,
+        u1_0.two_factor_enabled,
+        u1_0.two_factor_secret,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-10-24T22:12:25.132-03:00 DEBUG 3368 --- [http-nio-8080-exec-1] c.c.l.i.s.JwtAuthenticationFilter        : User 'juan33' authenticated successfully
+2025-10-24T22:12:25.147-03:00 DEBUG 3368 --- [http-nio-8080-exec-1] o.s.security.web.FilterChainProxy        : Secured POST /v1/auth/register
+2025-10-24T22:12:25.283-03:00  INFO 3368 --- [http-nio-8080-exec-1] c.c.l.i.adapter.in.rest.AuthController   : Register request received for username: juan66
+2025-10-24T22:12:25.289-03:00  INFO 3368 --- [http-nio-8080-exec-1] c.company.login.service.AuthServiceImpl  : Registering new user: juan66
+2025-10-24T22:12:25.293-03:00 DEBUG 3368 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
     select
         u1_0.id 
     from
@@ -257,7 +258,7 @@
         u1_0.username=? 
     fetch
         first ? rows only
-2025-10-07T01:46:44.277-03:00 DEBUG 20772 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+2025-10-24T22:12:25.299-03:00 DEBUG 3368 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
     select
         u1_0.id 
     from
@@ -266,11 +267,198 @@
         u1_0.email=? 
     fetch
         first ? rows only
-2025-10-07T01:46:44.369-03:00 DEBUG 20772 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+2025-10-24T22:12:25.388-03:00 DEBUG 3368 --- [http-nio-8080-exec-1] org.hibernate.SQL                        : 
     insert 
     into
         users
-        (account_locked_until,created_at,created_by,deleted_at,deleted_by,department,email,email_verification_token,email_verified,employee_id,failed_login_attempts,first_name,job_title,language,last_login,last_name,last_password_change,manager_id,marketing_emails_enabled,notes,password,password_reset_token,password_reset_token_expiry,phone_number,privacy_policy_accepted,profile_picture_url,role,status,terms_accepted,terms_accepted_date,timezone,two_factor_enabled,two_factor_secret,updated_at,updated_by,username,version) 
+        (account_locked_until,created_at,created_by,deleted_at,deleted_by,email,email_verification_token,email_verified,failed_login_attempts,first_name,language,last_login,last_name,last_password_change,marketing_emails_enabled,notes,password,password_reset_token,password_reset_token_expiry,phone_number,privacy_policy_accepted,profile_picture_url,role,status,terms_accepted,terms_accepted_date,two_factor_enabled,two_factor_secret,updated_at,updated_by,username) 
     values
-        (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-2025-10-07T01:46:44.387-03:00  INFO 20772 --- [http-nio-8080-exec-2] c.c.application.service.AuthServiceImpl  : User registered successfully: juan_perez
+        (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+2025-10-24T22:12:25.402-03:00  INFO 3368 --- [http-nio-8080-exec-1] c.company.login.service.AuthServiceImpl  : User registered successfully: juan66
+2025-10-24T22:12:34.376-03:00 DEBUG 3368 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /v1/auth/login
+2025-10-24T22:12:34.380-03:00 DEBUG 3368 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.account_locked_until,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.language,
+        u1_0.last_login,
+        u1_0.last_name,
+        u1_0.last_password_change,
+        u1_0.marketing_emails_enabled,
+        u1_0.notes,
+        u1_0.password,
+        u1_0.password_reset_token,
+        u1_0.password_reset_token_expiry,
+        u1_0.phone_number,
+        u1_0.privacy_policy_accepted,
+        u1_0.profile_picture_url,
+        u1_0.role,
+        u1_0.status,
+        u1_0.terms_accepted,
+        u1_0.terms_accepted_date,
+        u1_0.two_factor_enabled,
+        u1_0.two_factor_secret,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-10-24T22:12:34.386-03:00 DEBUG 3368 --- [http-nio-8080-exec-2] c.c.l.i.s.JwtAuthenticationFilter        : User 'juan33' authenticated successfully
+2025-10-24T22:12:34.388-03:00 DEBUG 3368 --- [http-nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /v1/auth/login
+2025-10-24T22:12:34.393-03:00  INFO 3368 --- [http-nio-8080-exec-2] c.c.l.i.adapter.in.rest.AuthController   : Login request received for username: juan66
+2025-10-24T22:12:34.393-03:00  INFO 3368 --- [http-nio-8080-exec-2] c.company.login.service.AuthServiceImpl  : Login attempt for user: juan66
+2025-10-24T22:12:34.395-03:00 DEBUG 3368 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.account_locked_until,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.language,
+        u1_0.last_login,
+        u1_0.last_name,
+        u1_0.last_password_change,
+        u1_0.marketing_emails_enabled,
+        u1_0.notes,
+        u1_0.password,
+        u1_0.password_reset_token,
+        u1_0.password_reset_token_expiry,
+        u1_0.phone_number,
+        u1_0.privacy_policy_accepted,
+        u1_0.profile_picture_url,
+        u1_0.role,
+        u1_0.status,
+        u1_0.terms_accepted,
+        u1_0.terms_accepted_date,
+        u1_0.two_factor_enabled,
+        u1_0.two_factor_secret,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-10-24T22:12:34.468-03:00  INFO 3368 --- [http-nio-8080-exec-2] c.company.login.service.AuthServiceImpl  : User logged in successfully: juan66
+2025-10-24T22:12:34.476-03:00 DEBUG 3368 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    update
+        users 
+    set
+        account_locked_until=?,
+        created_by=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        language=?,
+        last_login=?,
+        last_name=?,
+        last_password_change=?,
+        marketing_emails_enabled=?,
+        notes=?,
+        password=?,
+        password_reset_token=?,
+        password_reset_token_expiry=?,
+        phone_number=?,
+        privacy_policy_accepted=?,
+        profile_picture_url=?,
+        role=?,
+        status=?,
+        terms_accepted=?,
+        terms_accepted_date=?,
+        two_factor_enabled=?,
+        two_factor_secret=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-10-24T22:12:34.485-03:00 DEBUG 3368 --- [http-nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.account_locked_until,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.language,
+        u1_0.last_login,
+        u1_0.last_name,
+        u1_0.last_password_change,
+        u1_0.marketing_emails_enabled,
+        u1_0.notes,
+        u1_0.password,
+        u1_0.password_reset_token,
+        u1_0.password_reset_token_expiry,
+        u1_0.phone_number,
+        u1_0.privacy_policy_accepted,
+        u1_0.profile_picture_url,
+        u1_0.role,
+        u1_0.status,
+        u1_0.terms_accepted,
+        u1_0.terms_accepted_date,
+        u1_0.two_factor_enabled,
+        u1_0.two_factor_secret,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2025-10-24T22:13:16.366-03:00 DEBUG 3368 --- [http-nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Securing OPTIONS /v1/auth/login
+2025-10-24T22:18:08.467-03:00  INFO 3368 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-24T22:18:08.469-03:00  INFO 3368 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown initiated...
+2025-10-24T22:18:08.471-03:00  INFO 3368 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Shutdown completed.
+2025-10-24T22:18:11.960-03:00  INFO 5784 --- [main] c.company.UserManagementApiApplication   : Starting UserManagementApiApplication using Java 17.0.15 with PID 5784 (D:\mycodes\user-management-api\target\classes started by juant in D:\mycodes\user-management-api)
+2025-10-24T22:18:11.962-03:00 DEBUG 5784 --- [main] c.company.UserManagementApiApplication   : Running with Spring Boot v3.1.5, Spring v6.0.13
+2025-10-24T22:18:11.963-03:00  INFO 5784 --- [main] c.company.UserManagementApiApplication   : The following 1 profile is active: "dev"
+2025-10-24T22:18:12.999-03:00  INFO 5784 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-24T22:18:13.060-03:00  INFO 5784 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 52 ms. Found 1 JPA repository interfaces.
+2025-10-24T22:18:13.889-03:00  INFO 5784 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2025-10-24T22:18:13.904-03:00  INFO 5784 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-24T22:18:13.904-03:00  INFO 5784 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.15]
+2025-10-24T22:18:14.053-03:00  INFO 5784 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/api]    : Initializing Spring embedded WebApplicationContext
+2025-10-24T22:18:14.054-03:00  INFO 5784 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2042 ms
+2025-10-24T22:18:14.313-03:00  INFO 5784 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-24T22:18:14.392-03:00  INFO 5784 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.13.Final
+2025-10-24T22:18:14.395-03:00  INFO 5784 --- [main] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
+2025-10-24T22:18:14.402-03:00  WARN 5784 --- [main] org.hibernate.orm.deprecation            : HHH90000021: Encountered deprecated setting [javax.persistence.validation.mode], use [jakarta.persistence.validation.mode] instead
+2025-10-24T22:18:14.645-03:00  INFO 5784 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-24T22:18:14.666-03:00  INFO 5784 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Starting...
+2025-10-24T22:18:14.982-03:00  INFO 5784 --- [main] com.zaxxer.hikari.pool.HikariPool        : UserManagementHikariCP - Added connection org.postgresql.jdbc.PgConnection@464ede1f
+2025-10-24T22:18:14.984-03:00  INFO 5784 --- [main] com.zaxxer.hikari.HikariDataSource       : UserManagementHikariCP - Start completed.
+2025-10-24T22:18:15.010-03:00  WARN 5784 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-24T22:18:15.633-03:00  INFO 5784 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-24T22:18:15.675-03:00  INFO 5784 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-24T22:18:16.068-03:00 DEBUG 5784 --- [main] c.c.l.i.s.JwtAuthenticationFilter        : Filter 'jwtAuthenticationFilter' configured for use
+2025-10-24T22:18:16.324-03:00  WARN 5784 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-24T22:18:16.351-03:00 DEBUG 5784 --- [main] swordEncoderAuthenticationManagerBuilder : No authenticationProviders and no parentAuthenticationManager defined. Returning null.
+2025-10-24T22:18:16.823-03:00  INFO 5784 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@390978, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@561c031, org.springframework.security.web.context.SecurityContextHolderFilter@1e37cb10, org.springframework.security.web.header.HeaderWriterFilter@22a8c837, org.springframework.web.filter.CorsFilter@7343d843, org.springframework.security.web.authentication.logout.LogoutFilter@c3c63c1, com.company.login.infrastructure.security.JwtAuthenticationFilter@4965454c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6892d403, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1f7b1d6a, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@29a1dab3, org.springframework.security.web.session.SessionManagementFilter@5b4880b3, org.springframework.security.web.access.ExceptionTranslationFilter@1a34f8e2, org.springframework.security.web.access.intercept.AuthorizationFilter@7f7f544a]
+2025-10-24T22:18:17.200-03:00  INFO 5784 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path '/api'
+2025-10-24T22:18:17.212-03:00  INFO 5784 --- [main] c.company.UserManagementApiApplication   : Started UserManagementApiApplication in 5.63 seconds (process running for 5.976)
